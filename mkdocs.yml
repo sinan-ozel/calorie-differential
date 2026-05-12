@@ -1,0 +1,14 @@
+site_name: Calorie Differential — User Guide
+docs_dir: docs
+theme:
+  name: material
+  palette:
+    primary: deep orange
+    accent: blue
+  features:
+    - navigation.instant
+    - content.tooltips
+markdown_extensions:
+  - admonition
+  - tables
+  - attr_list
