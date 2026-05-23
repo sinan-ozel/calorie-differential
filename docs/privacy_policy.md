@@ -1,123 +1,95 @@
 # Privacy Policy — Calorie Differential
 
-**App:** Calorie Differential (iOS / Android)  
-**Report date:** 2026-05-21  
-**Status:** DRAFT — requires legal review before publication
+**Effective date:** 2026-05-21
 
 ---
 
-## 1. What data the app collects and stores
+## What this app does with your data
 
-All data is stored exclusively on the user's device. The app has no servers, no user accounts, and no telemetry pipeline.
-
-### 1.1 Data stored locally
-
-| Data element | Storage | Source |
-|---|---|---|
-| Food entries (name, min/likely/max calories, serving size, timestamp) | `nutrition.db` SQLite | User input or AI-assisted |
-| Heart rate records (BPM + timestamp) | `health.db` SQLite | HealthKit / Health Connect |
-| Weight records (kg + timestamp) | `health.db` SQLite | HealthKit / Health Connect or user input |
-| Step count (daily total) | `health.db` SQLite | HealthKit / Health Connect |
-| Year of birth | `health.db` SQLite | HealthKit (iOS) or user input |
-| Biological sex | `health.db` SQLite | HealthKit (iOS) or user input |
-| Height (cm) | `health.db` SQLite | HealthKit / Health Connect or user input |
-| LLM provider selection | `SharedPreferences` | User settings |
-| LLM API keys (Mistral, Anthropic, self-hosted) | `SharedPreferences` | User settings |
-| Selected graph time period | `SharedPreferences` | User settings |
-
-### 1.2 Data transmitted off-device (user-initiated only)
-
-The app never transmits data automatically. Data leaves the device only when the user explicitly triggers an AI-assisted food entry action.
-
-| Feature | Data sent | Recipient |
-|---|---|---|
-| Camera / photo food entry | Cropped, compressed food photo (JPEG, ≤1024×1024) + calorie-estimation prompt | User-selected LLM provider (Mistral, Anthropic, or self-hosted) |
-| AI Guess (text) | Food name string + calorie-estimation prompt | User-selected LLM provider |
-| Web-search-augmented AI Guess | Food name string, web search query | Ecosia, DuckDuckGo, Yahoo (search engines); Open Food Facts API; USDA FoodData Central API; then results + prompt sent to LLM provider |
-| Apple Intelligence (on-device) | Text prompt only, processed on-device | None — Apple Foundation Models Framework runs locally |
-
-**No health data (heart rate, weight, steps, height, age, biological sex) is ever sent off-device.**
-
-### 1.3 Data not collected
-
-The app does not collect:
-- Name, email, or any contact information
-- Device identifiers, advertising IDs, or IP addresses
-- Usage analytics or crash reports
-- Location data
+All your data stays on your device. Calorie Differential has no servers, no user accounts, and no analytics or telemetry of any kind.
 
 ---
 
-## 2. Legal basis for processing (GDPR)
+## What data is stored on your device
 
-| Data category | Legal basis | Notes |
-|---|---|---|
-| Health metrics (heart rate, weight, steps) | Explicit consent (Art. 9(2)(a) GDPR) | User grants HealthKit / Health Connect permission; purpose clearly stated in iOS Info.plist permission strings |
-| Demographic data (age, sex, height) | Explicit consent (Art. 9(2)(a)) | Same permission grant; used solely for on-device energy expenditure model |
-| Food diary entries | Contract / legitimate interest | Entered by the user for personal tracking |
-| LLM API keys | Necessary for service | Stored at user's request; never transmitted to any party other than the chosen LLM provider |
+| Data | Source |
+|---|---|
+| Food diary entries (name, calorie estimates, serving size, time) | You, or AI-assisted entry |
+| Heart rate readings | Apple Health / Health Connect |
+| Weight readings | Apple Health / Health Connect, or entered by you |
+| Daily step count | Apple Health / Health Connect |
+| Year of birth | Apple Health (iOS) or entered by you |
+| Biological sex | Apple Health (iOS) or entered by you |
+| Height | Apple Health / Health Connect, or entered by you |
+| AI provider settings and API keys | Entered by you in Settings |
+
+Health and activity data is read from Apple Health or Google Health Connect with your explicit permission and is never modified or written back.
 
 ---
 
-## 3. Data sharing
+## What data leaves your device
 
-The app shares data only with the LLM provider the user explicitly configures and only when the user triggers an AI action. The app:
-- Does **not** sell personal data
-- Does **not** share data with advertisers or analytics services
-- Does **not** share data with Anthropic, Mistral, or any other party except as described above
+Data leaves your device **only** when you explicitly trigger an AI-assisted food entry. Nothing is sent automatically in the background.
 
-Third-party LLM providers have their own privacy policies governing how they handle API requests:
+| Feature | What is sent | Where it goes |
+|---|---|---|
+| Photo food entry | A cropped, compressed copy of your food photo | The AI provider you configured (Mistral or Anthropic) |
+| AI Guess (by name) | The food name you typed | The AI provider you configured |
+| Web-search-augmented guess | The food name, as a search query | Ecosia, Open Food Facts, USDA FoodData Central; results are then sent with the food name to your AI provider |
+| Apple Intelligence | Processed entirely on your device | Nowhere — no network request is made |
+
+**Your health data (heart rate, weight, steps, height, age, biological sex) is never sent anywhere.**
+
+Your food photo is compressed before sending and is not stored anywhere beyond the AI provider's own request handling. See the privacy policy of your chosen provider:
 - Anthropic: https://www.anthropic.com/legal/privacy
 - Mistral AI: https://mistral.ai/privacy-policy
-- Self-hosted: user-operated; no third-party involvement
+- Self-hosted: you control the server entirely
 
 ---
 
-## 4. Data security
+## What data is never collected
 
-- All data is stored in SQLite databases on the device's private application storage, inaccessible to other apps without root access.
-- API keys are stored in `SharedPreferences` (Android) and `NSUserDefaults` (iOS). **Action required:** Migrate API keys to the platform secure keychain (Android Keystore / iOS Keychain) for stronger protection. See [ssl_tls.md](ssl_tls.md) for further detail.
-- All external HTTP calls use HTTPS (TLS 1.2+).
-
----
-
-## 5. Data retention
-
-See [data_retention.md](data_retention.md) for detailed retention analysis. Summary:
-- Food entries: retained indefinitely; user can delete individual entries or clear all.
-- Health records: `hr_records` and `weight_records` are append-only with no automated purge — indefinite accumulation.
-- No automatic data expiry is currently implemented.
+- Your name, email address, or any contact information
+- Your location
+- Device identifiers or advertising IDs
+- Crash reports or usage analytics
 
 ---
 
-## 6. User rights
+## Data security
 
-Users can:
-- **Access** all data by reading it within the app.
-- **Delete** individual food entries (swipe-left in the table).
-- **Correct** entries (long-press to edit).
-
-Users currently **cannot** from within the app:
-- Export all their data in a portable format.
-- Delete all health data in one operation without uninstalling the app.
-- Revoke LLM-provider access for data already transmitted (governed by each provider's policy).
-
-**Note:** Since all data is stored exclusively on the user's device, uninstalling the app fully satisfies GDPR Art. 17 and CCPA deletion rights — there is no server-side copy for the developer to be compelled to erase. A dedicated "Delete all data" button in Settings is good UX (reset without reinstalling) and simplifies App Store review, but is not legally required.
+All data on your device is stored in the app's private, sandboxed storage — other apps cannot access it. All connections to AI providers and nutrition databases use HTTPS (encrypted in transit).
 
 ---
 
-## 7. Children
+## How long data is kept
 
-See [coppa_compliance.md](coppa_compliance.md). The app currently has no age gate. Users under 13 (US) or 16 (EU default) should not use the app without parental consent.
+Your food diary entries are kept until you delete them (swipe left on any entry) or uninstall the app.
 
----
-
-## 8. Changes to this policy
-
-Any change in data practices (e.g., adding analytics) requires updating this policy and re-obtaining consent where legally required.
+Health records (heart rate, weight, steps) are collected from Apple Health or Health Connect and kept on your device as long as you use the app. Since all data is local to your device, uninstalling the app removes everything completely.
 
 ---
 
-## 9. Contact
+## Your rights
 
-For privacy inquiries: sinan.ozel@pm.me
+- **View:** all your data is visible within the app at all times.
+- **Edit:** long-press any food entry to edit it; health profile data can be edited in Settings.
+- **Delete:** swipe left on any food entry to remove it; uninstalling the app removes all data permanently.
+
+---
+
+## Children
+
+This app is intended for users aged 13 and older (16 in the European Union). It is not directed at children and should not be used by anyone under these ages without parental supervision.
+
+---
+
+## Changes to this policy
+
+If data practices change in a way that affects your privacy, this policy will be updated and the effective date revised. Significant changes will be noted in the app release notes.
+
+---
+
+## Contact
+
+For privacy questions: coding@sinan.slmail.me
