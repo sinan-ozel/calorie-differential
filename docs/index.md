@@ -146,3 +146,7 @@ and tap **Save**.
 - The calorie numbers are **estimates**, not exact measurements. That is normal and expected.
 - The more food you log, the more useful the chart becomes over time.
 - To act on a food item in the list: **swipe left** to delete, **swipe right** to reuse, or **long-press** to edit.
+
+---
+
+[Privacy Policy](privacy_policy.md)
